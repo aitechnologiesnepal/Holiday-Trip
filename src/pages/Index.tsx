@@ -154,26 +154,26 @@ function Hero() {
       </div>
 
       {/* TEXT layer — slowest drift */}
-      <div ref={textRef} className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-        <div className="hero-label mb-6">
+      <div ref={textRef} className="relative z-10 h-full flex flex-col items-center justify-center text-center px-5 md:px-6 pt-16">
+        <div className="hero-label mb-4 md:mb-6">
           <span className="gold-line" />
           <span className="heading-label" style={{ color: "hsl(var(--brand-gold))" }}>Nepal — The Roof of the World</span>
         </div>
 
         <h1
-          className="hero-title heading-xl text-white text-5xl sm:text-7xl md:text-[5.5rem] lg:text-[6.5rem] mb-7 max-w-5xl"
-          style={{ textShadow: "0 4px 40px rgba(0,0,0,0.4)" }}
+          className="hero-title heading-xl text-white text-4xl sm:text-6xl md:text-[5rem] lg:text-[6.5rem] mb-5 md:mb-7 max-w-5xl"
+          style={{ textShadow: "0 4px 40px rgba(0,0,0,0.5)" }}
         >
           Where Every Journey<br />
           <em className="not-italic" style={{ color: "hsl(var(--brand-gold))" }}>Becomes Legend</em>
         </h1>
 
-        <p className="hero-sub text-white/55 font-sans text-sm md:text-base max-w-md leading-relaxed mb-12">
-          Premium bespoke travel experiences across the Himalayas.<br />
+        <p className="hero-sub text-white/60 font-sans text-sm md:text-base max-w-sm md:max-w-md leading-relaxed mb-8 md:mb-12">
+          Premium bespoke travel experiences across the Himalayas.
           Crafted by experts. Remembered forever.
         </p>
 
-        <div className="hero-cta flex flex-col sm:flex-row gap-4">
+        <div className="hero-cta flex flex-col xs:flex-row gap-3 md:gap-4 w-full max-w-xs xs:max-w-none justify-center">
           <Link to="/packages" className="btn-primary">
             Explore Packages
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -220,14 +220,14 @@ function StatsBand() {
   return (
     <section className="py-0 bg-background border-y border-border">
       <div className="container-wide px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-border">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-border">
           {[
             { n: "5,000+", l: "Happy Travelers", sub: "From 60+ countries" },
             { n: "120+",   l: "Destinations",    sub: "Across Nepal" },
             { n: "15+",    l: "Years Experience", sub: "Since 2009" },
             { n: "98%",    l: "Satisfaction",    sub: "Verified reviews" },
           ].map((s) => (
-            <div key={s.l} className="py-8 px-8 group hover:bg-muted/30 transition-colors duration-300">
+            <div key={s.l} className="py-6 md:py-8 px-5 md:px-8 group hover:bg-muted/30 transition-colors duration-300">
               <div className="font-serif text-4xl text-foreground group-hover:text-brand-orange transition-colors duration-300">{s.n}</div>
               <div className="text-foreground/80 text-xs font-sans tracking-[0.15em] uppercase mt-1">{s.l}</div>
               <div className="text-muted-foreground text-[10px] font-sans mt-0.5">{s.sub}</div>

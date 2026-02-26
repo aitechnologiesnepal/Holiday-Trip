@@ -119,8 +119,8 @@ export default function PackagesPage() {
                   </div>
 
                   {/* Details */}
-                  <div className="p-8 lg:col-span-2">
-                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 h-full">
+                  <div className="p-6 md:p-8 lg:col-span-2">
+                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8 h-full">
                       {/* Main info */}
                       <div className="lg:col-span-3">
                         <span className="text-muted-foreground text-[11px] font-sans tracking-[0.2em] uppercase">{p.subtitle}</span>
@@ -140,7 +140,7 @@ export default function PackagesPage() {
                       </div>
 
                       {/* Price & CTA */}
-                      <div className="lg:col-span-2 flex flex-col justify-between border-l border-border pl-8">
+                      <div className="lg:col-span-2 flex flex-col justify-between lg:border-l border-t lg:border-t-0 border-border lg:pl-8 pt-6 lg:pt-0">
                         <div>
                           <div className="text-muted-foreground text-[10px] font-sans tracking-[0.18em] uppercase mb-1">From</div>
                           <div className="text-5xl font-serif text-foreground">{p.price}</div>

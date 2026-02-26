@@ -54,7 +54,6 @@
     --sidebar-border: 222 18% 18%;
     --sidebar-ring: 199 72% 42%;
 
-    /* Parallax decorative colours */
     --px-line: rgba(255,255,255,0.04);
     --px-float-bg: rgba(255,255,255,0.03);
     --px-float-border: rgba(255,255,255,0.07);
@@ -118,9 +117,7 @@
 @layer base {
   * { @apply border-border; }
 
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
   body {
     @apply bg-background text-foreground;
@@ -141,6 +138,7 @@
    COMPONENTS
 ══════════════════════════════════════════════ */
 @layer components {
+
   /* ── Typography ── */
   .heading-xl {
     font-family: 'Cormorant Garamond', serif;
@@ -157,7 +155,7 @@
     color: hsl(var(--brand-orange));
   }
 
-  .section-pad { @apply py-28 px-6; }
+  .section-pad { @apply py-20 md:py-28 px-5 md:px-6; }
   .container-wide { @apply max-w-7xl mx-auto; }
 
   /* ── Gold divider line ── */
@@ -175,7 +173,7 @@
     position: relative;
     overflow: hidden;
     height: 100vh;
-    min-height: 700px;
+    min-height: 600px;
   }
   .parallax-bg {
     position: absolute;
@@ -184,14 +182,12 @@
     background-position: center;
     will-change: transform;
   }
-  /* Mid-depth layer */
   .parallax-mid {
     position: absolute;
     inset: 0;
     pointer-events: none;
     will-change: transform;
   }
-  /* Foreground layer */
   .parallax-fg {
     position: absolute;
     inset: 0;
@@ -214,10 +210,11 @@
   .btn-primary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    padding: 16px 36px;
+    padding: 14px 32px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -225,6 +222,7 @@
     background: hsl(var(--brand-orange));
     border: 1px solid hsl(var(--brand-orange));
     transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    white-space: nowrap;
   }
   .btn-primary:hover {
     background: transparent;
@@ -234,10 +232,11 @@
   .btn-outline {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    padding: 16px 36px;
+    padding: 14px 32px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -245,6 +244,7 @@
     background: transparent;
     border: 1px solid hsl(var(--border));
     transition: border-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
   }
   .btn-outline:hover {
     border-color: hsl(var(--brand-orange));
@@ -269,9 +269,10 @@
 
   /* ── Navbar ── */
   .nav-scrolled {
-    background: hsl(var(--background) / 0.92) !important;
+    background: hsl(var(--background) / 0.94) !important;
     backdrop-filter: blur(24px) !important;
     border-bottom: 1px solid hsl(var(--border)) !important;
+    box-shadow: 0 1px 32px hsl(var(--background) / 0.4);
   }
 
   /* ── Package card ── */
@@ -281,7 +282,7 @@
   }
   .pkg-card:hover {
     border-color: hsl(var(--brand-orange) / 0.5);
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     box-shadow: 0 24px 60px hsl(var(--brand-orange) / 0.08);
   }
   .pkg-card.featured { border-color: hsl(var(--brand-orange)); }
@@ -293,16 +294,11 @@
   }
   .testi-scroll:hover { animation-play-state: paused; }
 
-  /* ── Parallax floating elements ── */
+  /* ── Floating elements ── */
   .px-float {
     position: absolute;
     will-change: transform;
     pointer-events: none;
-  }
-  .px-grain-line {
-    position: absolute;
-    pointer-events: none;
-    will-change: transform;
   }
 
   /* ── Horizontal marquee ── */
@@ -313,32 +309,12 @@
   }
   .marquee-track:hover { animation-play-state: paused; }
 
-  /* ── Theme toggle ── */
-  .theme-toggle {
-    width: 44px;
-    height: 24px;
-    border-radius: 12px;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--muted));
-    position: relative;
-    cursor: pointer;
-    transition: background 0.3s ease, border-color 0.3s ease;
+  /* ── Premium glass card ── */
+  .glass-card {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.8);
   }
-  .theme-toggle.dark-mode {
-    background: hsl(var(--brand-orange) / 0.15);
-    border-color: hsl(var(--brand-orange) / 0.4);
-  }
-  .theme-toggle .knob {
-    position: absolute;
-    top: 3px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: hsl(var(--brand-orange));
-    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  .theme-toggle .knob.left  { transform: translateX(3px); }
-  .theme-toggle .knob.right { transform: translateX(23px); }
 }
 
 /* ══════════════════════════════════════════════
@@ -393,7 +369,14 @@
   to   { transform: scaleX(1); }
 }
 
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Responsive utility overrides ── */
+@media (max-width: 768px) {
+  .section-pad { padding-top: 4rem; padding-bottom: 4rem; }
+  .parallax-hero { min-height: 500px; }
+  .btn-primary, .btn-outline { padding: 12px 24px; font-size: 0.65rem; }
 }

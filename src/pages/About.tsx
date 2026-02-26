@@ -57,9 +57,9 @@ export default function AboutPage() {
       {/* Story section */}
       <section className="section-pad bg-background">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="sr sr-left relative">
-              <div className="overflow-hidden" style={{ height: "540px" }}>
+              <div className="overflow-hidden" style={{ height: "clamp(300px, 45vw, 540px)" }}>
                 <img src={aboutBg} alt="Our team" className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="absolute -bottom-4 -right-4 w-full h-full border border-brand-orange/20 pointer-events-none" />

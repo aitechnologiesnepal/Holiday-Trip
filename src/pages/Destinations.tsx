@@ -96,7 +96,7 @@ export default function DestinationsPage() {
       <HeroBanner />
       <section className="section-pad bg-background">
         <div className="container-wide">
-          <div className="space-y-24">
+          <div className="space-y-16 md:space-y-24">
             {destinations.map((d, i) => (
               <div
                 key={d.title}
@@ -104,7 +104,7 @@ export default function DestinationsPage() {
               >
                 {/* Image */}
                 <div className={`sr ${i % 2 === 1 ? "sr-right lg:order-2" : "sr-left"} relative`}>
-                  <div className="overflow-hidden" style={{ height: "480px" }}>
+                  <div className="overflow-hidden" style={{ height: "clamp(280px, 40vw, 480px)" }}>
                     <img
                       src={d.img}
                       alt={d.title}
@@ -130,7 +130,7 @@ export default function DestinationsPage() {
                   <h2 className="text-4xl md:text-5xl font-serif text-foreground mt-2 mb-5">{d.title}</h2>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-8">{d.description}</p>
 
-                  <div className="grid grid-cols-3 gap-4 mb-8">
+                  <div className="grid grid-cols-3 gap-3 md:gap-4 mb-8">
                     {[
                       { l: "Duration", v: d.duration },
                       { l: "Altitude", v: d.altitude },

@@ -54,7 +54,7 @@ export default function ContactPage() {
 
       <section className="section-pad bg-background">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
             {/* Info sidebar */}
             <div className="lg:col-span-2 sr sr-left">
               <p className="heading-label mb-4"><span className="gold-line"/>Contact Us</p>
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              <div className="mt-10 p-7 bg-card border border-border">
+              <div className="mt-8 md:mt-10 p-6 md:p-7 bg-card border border-border">
                 <div className="text-brand-orange text-[11px] font-sans tracking-[0.18em] uppercase mb-2">Response Time</div>
                 <div className="text-foreground font-serif text-2xl mb-1">Within 24 Hours</div>
                 <div className="text-muted-foreground text-xs">We respond to all enquiries within one business day</div>

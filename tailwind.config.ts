@@ -11,6 +11,9 @@ export default {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans:  ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
+      transitionDuration: {
+        '400': '400ms',
+      },
       colors: {
         border:      "hsl(var(--border))",
         input:       "hsl(var(--input))",

@@ -4,53 +4,114 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ══════════════════════════════════════════════
+   DARK MODE (default)
+══════════════════════════════════════════════ */
 @layer base {
-  :root {
-    --background: 220 25% 6%;
-    --foreground: 40 15% 92%;
+  :root,
+  .dark {
+    --background: 222 28% 6%;
+    --foreground: 40 12% 90%;
 
-    --card: 220 22% 9%;
-    --card-foreground: 40 15% 92%;
+    --card: 222 24% 9%;
+    --card-foreground: 40 12% 90%;
 
-    --popover: 220 22% 9%;
-    --popover-foreground: 40 15% 92%;
+    --popover: 222 24% 9%;
+    --popover-foreground: 40 12% 90%;
 
     --primary: 199 72% 42%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 20% 14%;
-    --secondary-foreground: 40 15% 92%;
+    --secondary: 222 20% 14%;
+    --secondary-foreground: 40 12% 90%;
 
-    --muted: 220 18% 16%;
-    --muted-foreground: 220 10% 55%;
+    --muted: 222 18% 16%;
+    --muted-foreground: 220 10% 52%;
 
-    --accent: 28 90% 52%;
+    --accent: 28 88% 52%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 18% 18%;
-    --input: 220 18% 18%;
+    --border: 222 18% 18%;
+    --input: 222 18% 18%;
     --ring: 199 72% 42%;
     --radius: 0.5rem;
 
-    /* Brand */
-    --brand-blue:    199 72% 42%;
-    --brand-navy:    218 62% 8%;
-    --brand-orange:  28 90% 52%;
-    --brand-gold:    43 90% 55%;
-    --brand-green:   148 40% 28%;
+    --brand-blue:   199 72% 42%;
+    --brand-navy:   218 62% 8%;
+    --brand-orange: 28 88% 52%;
+    --brand-gold:   43 90% 55%;
+    --brand-green:  148 40% 28%;
 
-    /* Sidebar */
-    --sidebar-background: 220 25% 6%;
-    --sidebar-foreground: 40 15% 92%;
+    --sidebar-background: 222 28% 6%;
+    --sidebar-foreground: 40 12% 90%;
     --sidebar-primary: 199 72% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 20% 14%;
-    --sidebar-accent-foreground: 40 15% 92%;
-    --sidebar-border: 220 18% 18%;
+    --sidebar-accent: 222 20% 14%;
+    --sidebar-accent-foreground: 40 12% 90%;
+    --sidebar-border: 222 18% 18%;
     --sidebar-ring: 199 72% 42%;
+
+    /* Parallax decorative colours */
+    --px-line: rgba(255,255,255,0.04);
+    --px-float-bg: rgba(255,255,255,0.03);
+    --px-float-border: rgba(255,255,255,0.07);
+    --noise-opacity: 0.025;
+  }
+
+  /* ══════════════════════════════════════════════
+     LIGHT MODE
+  ══════════════════════════════════════════════ */
+  .light {
+    --background: 40 20% 97%;
+    --foreground: 222 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 10%;
+
+    --primary: 199 65% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 15% 93%;
+    --secondary-foreground: 222 30% 10%;
+
+    --muted: 40 12% 92%;
+    --muted-foreground: 222 12% 48%;
+
+    --accent: 28 88% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 10% 85%;
+    --input: 40 10% 85%;
+    --ring: 199 65% 38%;
+
+    --brand-blue:   199 65% 38%;
+    --brand-navy:   222 30% 12%;
+    --brand-orange: 28 88% 52%;
+    --brand-gold:   43 85% 48%;
+    --brand-green:  148 40% 28%;
+
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 222 30% 10%;
+    --sidebar-primary: 199 65% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 12% 92%;
+    --sidebar-accent-foreground: 222 30% 10%;
+    --sidebar-border: 40 10% 85%;
+    --sidebar-ring: 199 65% 38%;
+
+    --px-line: rgba(0,0,0,0.05);
+    --px-float-bg: rgba(0,0,0,0.02);
+    --px-float-border: rgba(0,0,0,0.06);
+    --noise-opacity: 0.015;
   }
 }
 
@@ -67,6 +128,7 @@
     font-weight: 300;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 
   h1, h2, h3, h4, h5 {
@@ -75,6 +137,9 @@
   }
 }
 
+/* ══════════════════════════════════════════════
+   COMPONENTS
+══════════════════════════════════════════════ */
 @layer components {
   /* ── Typography ── */
   .heading-xl {
@@ -92,12 +157,17 @@
     color: hsl(var(--brand-orange));
   }
 
-  /* ── Layout ── */
-  .section-pad {
-    @apply py-28 px-6;
-  }
-  .container-wide {
-    @apply max-w-7xl mx-auto;
+  .section-pad { @apply py-28 px-6; }
+  .container-wide { @apply max-w-7xl mx-auto; }
+
+  /* ── Gold divider line ── */
+  .gold-line {
+    display: inline-block;
+    width: 36px;
+    height: 1px;
+    background: hsl(var(--brand-gold));
+    vertical-align: middle;
+    margin-right: 10px;
   }
 
   /* ── Parallax Hero ── */
@@ -109,39 +179,31 @@
   }
   .parallax-bg {
     position: absolute;
-    inset: -15%;
+    inset: -20%;
     background-size: cover;
     background-position: center;
+    will-change: transform;
+  }
+  /* Mid-depth layer */
+  .parallax-mid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  /* Foreground layer */
+  .parallax-fg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
     will-change: transform;
   }
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(8,13,22,0.3) 0%,
-      rgba(8,13,22,0.2) 40%,
-      rgba(8,13,22,0.85) 100%
-    );
   }
 
-  /* ── Divider line ── */
-  .gold-line {
-    display: inline-block;
-    width: 40px;
-    height: 1px;
-    background: hsl(var(--brand-gold));
-    vertical-align: middle;
-    margin-right: 12px;
-  }
-
-  /* ── Cards ── */
-  .dest-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 4px;
-    cursor: pointer;
-  }
+  /* ── Destination cards ── */
   .dest-card img {
     transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
     will-change: transform;
@@ -162,11 +224,12 @@
     color: white;
     background: hsl(var(--brand-orange));
     border: 1px solid hsl(var(--brand-orange));
-    transition: background 0.3s ease, color 0.3s ease;
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
   }
   .btn-primary:hover {
     background: transparent;
     color: hsl(var(--brand-orange));
+    box-shadow: 0 0 0 1px hsl(var(--brand-orange));
   }
   .btn-outline {
     display: inline-flex;
@@ -178,9 +241,9 @@
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: white;
+    color: hsl(var(--foreground));
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.4);
+    border: 1px solid hsl(var(--border));
     transition: border-color 0.3s ease, color 0.3s ease;
   }
   .btn-outline:hover {
@@ -194,16 +257,9 @@
     transform: translateY(36px);
     transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
   }
-  .sr.sr-left {
-    transform: translateX(-40px);
-  }
-  .sr.sr-right {
-    transform: translateX(40px);
-  }
-  .sr.in {
-    opacity: 1;
-    transform: translate(0,0);
-  }
+  .sr.sr-left { transform: translateX(-40px); }
+  .sr.sr-right { transform: translateX(40px); }
+  .sr.in { opacity: 1; transform: translate(0,0); }
   .sr-d1 { transition-delay: 0.1s; }
   .sr-d2 { transition-delay: 0.2s; }
   .sr-d3 { transition-delay: 0.3s; }
@@ -213,68 +269,131 @@
 
   /* ── Navbar ── */
   .nav-scrolled {
-    background: rgba(8,13,22,0.92) !important;
-    backdrop-filter: blur(20px) !important;
-    border-bottom: 1px solid rgba(255,255,255,0.06) !important;
-  }
-
-  /* ── Stats ── */
-  .stat-divider {
-    width: 1px;
-    background: rgba(255,255,255,0.1);
-    align-self: stretch;
+    background: hsl(var(--background) / 0.92) !important;
+    backdrop-filter: blur(24px) !important;
+    border-bottom: 1px solid hsl(var(--border)) !important;
   }
 
   /* ── Package card ── */
   .pkg-card {
     border: 1px solid hsl(var(--border));
-    transition: border-color 0.4s ease, transform 0.4s ease;
+    transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
   }
   .pkg-card:hover {
     border-color: hsl(var(--brand-orange) / 0.5);
     transform: translateY(-6px);
+    box-shadow: 0 24px 60px hsl(var(--brand-orange) / 0.08);
   }
-  .pkg-card.featured {
-    border-color: hsl(var(--brand-orange));
-  }
+  .pkg-card.featured { border-color: hsl(var(--brand-orange)); }
 
-  /* ── Number counter ── */
-  @keyframes count { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* ── Testimonial strip ── */
+  /* ── Testimonial ── */
   .testi-scroll {
     animation: testiMove 45s linear infinite;
     will-change: transform;
   }
   .testi-scroll:hover { animation-play-state: paused; }
 
-  /* ── Page transitions ── */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* ── Parallax floating elements ── */
+  .px-float {
+    position: absolute;
+    will-change: transform;
+    pointer-events: none;
   }
-  .page-enter {
-    animation: fadeIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  .px-grain-line {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
   }
+
+  /* ── Horizontal marquee ── */
+  .marquee-track {
+    animation: marqueeScroll 30s linear infinite;
+    will-change: transform;
+    white-space: nowrap;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  /* ── Theme toggle ── */
+  .theme-toggle {
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--muted));
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .theme-toggle.dark-mode {
+    background: hsl(var(--brand-orange) / 0.15);
+    border-color: hsl(var(--brand-orange) / 0.4);
+  }
+  .theme-toggle .knob {
+    position: absolute;
+    top: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: hsl(var(--brand-orange));
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .theme-toggle .knob.left  { transform: translateX(3px); }
+  .theme-toggle .knob.right { transform: translateX(23px); }
 }
 
+/* ══════════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════════ */
 @keyframes testiMove {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 @keyframes heroEntrance {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
 .hero-label  { animation: heroEntrance 0.9s cubic-bezier(0.16,1,0.3,1) 0.4s both; }
-.hero-title  { animation: heroEntrance 0.9s cubic-bezier(0.16,1,0.3,1) 0.65s both; }
+.hero-title  { animation: heroEntrance 1.1s cubic-bezier(0.16,1,0.3,1) 0.65s both; }
 .hero-sub    { animation: heroEntrance 0.9s cubic-bezier(0.16,1,0.3,1) 0.85s both; }
 .hero-cta    { animation: heroEntrance 0.9s cubic-bezier(0.16,1,0.3,1) 1.05s both; }
-.hero-scroll { animation: heroEntrance 0.9s cubic-bezier(0.16,1,0.3,1) 1.3s both; }
+.hero-scroll { animation: heroEntrance 0.9s cubic-bezier(0.16,1,0.3,1) 1.4s both; }
 
 @keyframes scrollPulse {
-  0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.7; }
-  50%       { transform: scaleY(0.6) translateY(8px); opacity: 0.3; }
+  0%, 100% { transform: scaleY(1); opacity: 0.6; }
+  50%       { transform: scaleY(0.5) translateY(8px); opacity: 0.2; }
 }
 .scroll-indicator { animation: scrollPulse 2s ease-in-out infinite; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: fadeIn 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+@keyframes floatRotate {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  50%  { transform: translateY(-12px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes revealLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

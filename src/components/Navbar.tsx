@@ -1,105 +1,101 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+
+const NAV = [
+  { label: "Home",         path: "/" },
+  { label: "Destinations", path: "/destinations" },
+  { label: "Packages",     path: "/packages" },
+  { label: "About",        path: "/about" },
+  { label: "Contact",      path: "/contact" },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen]         = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const navLinks = ["Home", "Destinations", "Packages", "About", "Contact"];
+  // close mobile menu on route change
+  useEffect(() => { setOpen(false); }, [location]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-[#0a1628]/90 backdrop-blur-md shadow-lg shadow-black/30"
-          : "bg-transparent"
-      }`}
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "nav-scrolled" : "bg-transparent"}`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="container-wide flex items-center justify-between h-20 px-6">
         {/* Logo */}
-        <div className="flex items-center gap-3">
-          <div
-            className="logo-glow w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold border-2 border-[#f97316]"
-            style={{ background: "linear-gradient(135deg, #1a8fc1, #0a1628)" }}
-          >
-            🏔️
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="w-9 h-9 rounded-full border border-brand-orange/70 flex items-center justify-center overflow-hidden">
+            <span className="text-brand-gold font-serif font-bold text-base leading-none">H</span>
           </div>
-          <div className="leading-tight">
-            <div className="text-[#f97316] font-bold text-lg leading-none" style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 700 }}>
-              Holiday Trip Nepal
-            </div>
-            <div className="text-[#fbbf24] text-[10px] uppercase tracking-[0.2em]" style={{ fontFamily: "'Raleway', sans-serif" }}>
+          <div className="leading-none">
+            <span className="block text-white font-sans text-sm font-medium tracking-wide">
+              Holiday Trip <span className="text-brand-orange">Nepal</span>
+            </span>
+            <span className="block text-muted-foreground text-[9px] tracking-[0.22em] uppercase mt-0.5">
               Born to Explore
-            </div>
+            </span>
           </div>
-        </div>
+        </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="text-white/80 hover:text-[#f97316] text-sm font-medium uppercase tracking-wider relative group transition-colors duration-300"
-              style={{ fontFamily: "'Raleway', sans-serif" }}
-            >
-              {link}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#f97316] group-hover:w-full transition-all duration-300" />
-            </a>
-          ))}
-        </div>
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-8">
+          {NAV.map((n) => {
+            const active = location.pathname === n.path;
+            return (
+              <Link
+                key={n.path}
+                to={n.path}
+                className={`text-[11px] font-sans font-medium tracking-[0.18em] uppercase transition-colors duration-300 relative group ${
+                  active ? "text-brand-orange" : "text-white/70 hover:text-white"
+                }`}
+              >
+                {n.label}
+                <span className={`absolute -bottom-0.5 left-0 h-px bg-brand-orange transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
+              </Link>
+            );
+          })}
+        </nav>
 
-        {/* Book Now */}
-        <div className="hidden md:block">
-          <a
-            href="#packages"
-            className="btn-magnetic px-6 py-2.5 rounded-full text-white font-semibold text-sm uppercase tracking-wider shadow-lg"
-            style={{
-              background: "linear-gradient(135deg, #f97316, #fbbf24)",
-              fontFamily: "'Raleway', sans-serif",
-            }}
-          >
-            Book Now
-          </a>
-        </div>
+        {/* CTA */}
+        <Link to="/contact" className="hidden lg:block btn-primary text-[11px] py-3 px-6">
+          Plan Your Trip
+        </Link>
 
-        {/* Mobile hamburger */}
+        {/* Hamburger */}
         <button
-          className="md:hidden text-white text-2xl"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setOpen(!open)}
+          className="lg:hidden w-8 h-8 flex flex-col justify-center gap-1.5 group"
+          aria-label="Menu"
         >
-          {menuOpen ? "✕" : "☰"}
+          <span className={`block h-px bg-white transition-all duration-300 ${open ? "w-full rotate-45 translate-y-2.5" : "w-full"}`} />
+          <span className={`block h-px bg-white transition-all duration-300 ${open ? "w-0 opacity-0" : "w-3/4"}`} />
+          <span className={`block h-px bg-white transition-all duration-300 ${open ? "w-full -rotate-45 -translate-y-2.5" : "w-1/2"}`} />
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-[#0a1628]/95 backdrop-blur-md px-6 py-6 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="text-white/80 hover:text-[#f97316] text-base font-medium uppercase tracking-wider transition-colors"
-              onClick={() => setMenuOpen(false)}
+      {/* Mobile menu */}
+      <div className={`lg:hidden overflow-hidden transition-all duration-500 ${open ? "max-h-96" : "max-h-0"}`}>
+        <div className="bg-[rgba(8,13,22,0.97)] backdrop-blur-xl border-t border-white/5 px-6 py-8 flex flex-col gap-5">
+          {NAV.map((n) => (
+            <Link
+              key={n.path}
+              to={n.path}
+              className="text-white/70 hover:text-white text-sm font-sans tracking-[0.15em] uppercase transition-colors"
             >
-              {link}
-            </a>
+              {n.label}
+            </Link>
           ))}
-          <a
-            href="#packages"
-            className="mt-2 text-center px-6 py-2.5 rounded-full text-white font-semibold text-sm uppercase tracking-wider"
-            style={{ background: "linear-gradient(135deg, #f97316, #fbbf24)" }}
-            onClick={() => setMenuOpen(false)}
-          >
-            Book Now
-          </a>
+          <Link to="/contact" className="btn-primary mt-2 justify-center text-center">
+            Plan Your Trip
+          </Link>
         </div>
-      )}
-    </nav>
+      </div>
+    </header>
   );
 }

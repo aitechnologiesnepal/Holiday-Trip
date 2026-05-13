@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useAnimations";
+import holidayLogo from "@/assets/holidayLogo.png";
 
 const cols = [
   {
@@ -23,18 +24,12 @@ export default function Footer() {
       <div className="container-wide px-6 py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-9 h-9 rounded-full border border-brand-orange/70 flex items-center justify-center bg-background">
-                <span className="text-brand-gold font-serif font-bold text-base">H</span>
-              </div>
-              <div>
-                <span className="block text-foreground font-sans text-sm font-medium">
-                  Holiday Trip <span className="text-brand-orange">Nepal</span>
-                </span>
-                <span className="block text-muted-foreground text-[9px] tracking-[0.22em] uppercase mt-0.5">
-                  Born to Explore
-                </span>
-              </div>
+            <div className="flex items-center gap-4 mb-6">
+              <img
+                src={holidayLogo}
+                alt="Holiday Trip Nepal - Born to Explore"
+                className="w-20 h-20 md:w-24 md:h-24 object-contain drop-shadow-sm"
+              />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-8">
               Nepal's premier travel company crafting extraordinary Himalayan journeys since 2009.

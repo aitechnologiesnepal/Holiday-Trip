@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "@/contexts/ThemeContext";
+import holidayLogo from "@/assets/holidayLogo.png";
 
 const NAV = [
   { label: "Home",         path: "/" },
@@ -73,20 +74,14 @@ export default function Navbar() {
         scrolled ? "nav-scrolled" : isLight ? "bg-white/85 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
-      <div className="container-wide flex items-center justify-between h-16 md:h-20 px-4 md:px-6">
+      <div className="container-wide flex items-center justify-between h-24 md:h-28 px-4 md:px-6">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
-          <div className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-brand-orange/70 flex items-center justify-center overflow-hidden bg-background/30 backdrop-blur-sm">
-            <span className="text-brand-gold font-serif font-bold text-sm md:text-base leading-none">H</span>
-          </div>
-          <div className="leading-none">
-            <span className="block text-foreground font-sans text-xs md:text-sm font-medium tracking-wide">
-              Holiday Trip <span className="text-brand-orange">Nepal</span>
-            </span>
-            <span className="block text-muted-foreground text-[8px] md:text-[9px] tracking-[0.22em] uppercase mt-0.5">
-              Born to Explore
-            </span>
-          </div>
+        <Link to="/" className="flex items-center gap-4 group flex-shrink-0">
+          <img
+            src={holidayLogo}
+            alt="Holiday Trip Nepal - Born to Explore"
+            className="w-20 h-20 md:w-24 md:h-24 object-contain drop-shadow-sm"
+          />
         </Link>
 
         {/* Desktop nav */}

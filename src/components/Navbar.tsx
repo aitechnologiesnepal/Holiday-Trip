@@ -15,7 +15,7 @@ const NAV = [
       { label: "International Packages", path: "/packages/international" },
     ]
   },
-  { label: "Services",     path: "/services" },
+
   { 
     label: "Gallery & Program",     
     path: "/gallery",
@@ -24,8 +24,10 @@ const NAV = [
       { label: "Program", path: "/program" },
     ]
   },
-  { label: "About",        path: "/about" },
-  { label: "Contact",      path: "/contact" },
+    { label: "Services",     path: "/services" },
+    { label: "About",        path: "/about" },
+
+  // { label: "Contact",      path: "/contact" },
 ];
 
 function ThemeToggle() {

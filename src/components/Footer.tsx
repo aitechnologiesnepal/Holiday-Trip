@@ -1,22 +1,8 @@
 import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useAnimations";
+import { cols, socialIcons, legalLinks } from "@/data/footer";
 import holidayLogo from "@/assets/holidayLogo.png";
-
-const cols = [
-  {
-    title: "Explore",
-    links: ["Everest Base Camp", "Annapurna Circuit", "Kathmandu Valley", "Chitwan Safari", "Pokhara Lakeside"],
-  },
-  {
-    title: "Services",
-    links: ["Custom Trekking", "Cultural Tours", "Wildlife Safari", "Luxury Lodges", "Photography Tours"],
-  },
-  {
-    title: "Company",
-    links: ["About Us", "Our Team", "Testimonials", "Sustainability", "Careers"],
-  },
-];
 
 export default function Footer() {
   return (
@@ -28,7 +14,7 @@ export default function Footer() {
               <img
                 src={holidayLogo}
                 alt="Holiday Trip Nepal - Born to Explore"
-                className="w-20 h-20 md:w-24 md:h-24 object-contain drop-shadow-sm"
+                className="h-12 md:h-16 w-auto object-contain drop-shadow-sm"
               />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-8">
@@ -36,13 +22,14 @@ export default function Footer() {
               Trusted by 5,000+ adventurers worldwide.
             </p>
             <div className="flex gap-3">
-              {["FB", "IG", "YT", "TW"].map((s) => (
+              {socialIcons.map(({ icon: Icon, label }) => (
                 <a
-                  key={s}
+                  key={label}
                   href="#"
-                  className="w-9 h-9 border border-border flex items-center justify-center text-[10px] text-muted-foreground hover:border-brand-orange hover:text-brand-orange transition-all duration-300 font-sans tracking-wider"
+                  aria-label={label}
+                  className="w-9 h-9 border border-brand-orange flex items-center justify-center text-brand-orange hover:bg-brand-orange hover:text-white transition-all duration-300"
                 >
-                  {s}
+                  <Icon size={16} />
                 </a>
               ))}
             </div>
@@ -69,7 +56,7 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs">© 2024 Holiday Trip Nepal. All rights reserved.</p>
           <div className="flex gap-6">
-            {["Privacy Policy", "Terms of Service", "Cookie Policy"].map((t) => (
+            {legalLinks.map((t) => (
               <a key={t} href="#" className="text-muted-foreground hover:text-foreground/60 text-xs transition-colors">{t}</a>
             ))}
           </div>

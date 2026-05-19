@@ -10,8 +10,12 @@ import Footer from "./components/Footer";
 import Index from "./pages/Index";
 import DestinationsPage from "./pages/Destinations";
 import PackagesPage from "./pages/Packages";
+import ServicesPage from "./pages/Services";
 import AboutPage from "./pages/About";
 import ContactPage from "./pages/Contact";
+import GalleryPage from "./pages/Gallery";
+import ProgramPage from "./pages/Program";
+import ItineraryPage from "./pages/Itinerary";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,9 +35,15 @@ function Layout() {
         <Routes>
           <Route path="/"             element={<Index />} />
           <Route path="/destinations" element={<DestinationsPage />} />
-          <Route path="/packages"     element={<PackagesPage />} />
+          <Route path="/packages"               element={<PackagesPage key="all" type="all" />} />
+          <Route path="/packages/nepal"         element={<PackagesPage key="nepal" type="nepal" />} />
+          <Route path="/packages/international" element={<PackagesPage key="intl" type="international" />} />
+          <Route path="/services"     element={<ServicesPage />} />
           <Route path="/about"        element={<AboutPage />} />
           <Route path="/contact"      element={<ContactPage />} />
+          <Route path="/gallery"      element={<GalleryPage />} />
+          <Route path="/program"      element={<ProgramPage />} />
+          <Route path="/itinerary"    element={<ItineraryPage />} />
           <Route path="*"             element={<NotFound />} />
         </Routes>
       </main>

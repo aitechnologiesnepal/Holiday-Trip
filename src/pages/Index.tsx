@@ -1,13 +1,12 @@
 import { useRef, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useAnimations";
-import heroBg       from "@/assets/hero-bg.jpg";
-import everestImg   from "@/assets/everest.jpg";
-import kathmanduImg from "@/assets/kathmandu.jpg";
-import pokharaImg   from "@/assets/pokhara.jpg";
-import annapurnaImg from "@/assets/annapurna.jpg";
-import chitwanImg   from "@/assets/chitwan.jpg";
-import aboutBg      from "@/assets/about-bg.jpg";
+import { marqueeWords, statsBandData, featuredDests, features, pkgs, reviews, parallaxStats } from "@/data";
+import heroBg       from "@/assets/images_original/hero-bg.jpg";
+import pokharaImg   from "@/assets/images_original/hero-mountains.jpg";
+import annapurnaImg from "@/assets/images_original/annapurna.jpg";
+import chitwanImg   from "@/assets/images_original/chitwan.jpg";
+import aboutBg      from "@/assets/images_original/about-bg.jpg";
 
 /* ─── Tiny hook: multi-layer parallax on a single section ─── */
 function useMultiParallax(
@@ -133,7 +132,7 @@ function Hero() {
             animation: "floatY 5s ease-in-out infinite",
           }}
         >
-          <span style={{ color: "hsl(var(--brand-gold))", fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", lineHeight: 1 }}>5,000<span style={{ color: "hsl(var(--brand-orange))", fontSize: "1.2rem" }}>+</span></span>
+          <span style={{ color: "hsl(var(--brand-gold))", fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", lineHeight: 1 }}>100K<span style={{ color: "hsl(var(--brand-orange))", fontSize: "1.2rem" }}>+</span></span>
           <span style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'DM Sans', sans-serif", fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", marginTop: 4 }}>Happy Travelers</span>
         </div>
         <div
@@ -148,8 +147,8 @@ function Hero() {
             animation: "floatRotate 6s ease-in-out infinite",
           }}
         >
-          <span style={{ color: "hsl(var(--brand-gold))", fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", lineHeight: 1 }}>15<span style={{ color: "hsl(var(--brand-orange))", fontSize: "1.2rem" }}>+</span></span>
-          <span style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'DM Sans', sans-serif", fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", marginTop: 4 }}>Years Expert</span>
+          <span style={{ color: "hsl(var(--brand-gold))", fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", lineHeight: 1 }}>2021</span>
+          <span style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'DM Sans', sans-serif", fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", marginTop: 4 }}>Est. Since</span>
         </div>
       </div>
 
@@ -197,8 +196,7 @@ function Hero() {
    MARQUEE STRIP
 ═══════════════════════════════════════ */
 function MarqueeStrip() {
-  const words = ["Everest Base Camp", "Annapurna Circuit", "Kathmandu Valley", "Chitwan Safari", "Pokhara Lakeside", "Poon Hill Trek", "Lumbini", "Rara Lake"];
-  const all   = [...words, ...words];
+  const all   = [...marqueeWords, ...marqueeWords];
   return (
     <div className="py-5 bg-[hsl(var(--brand-orange))] overflow-hidden">
       <div className="marquee-track inline-flex gap-0">
@@ -221,12 +219,7 @@ function StatsBand() {
     <section className="py-0 bg-background border-y border-border">
       <div className="container-wide px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-border">
-          {[
-            { n: "5,000+", l: "Happy Travelers", sub: "From 60+ countries" },
-            { n: "120+",   l: "Destinations",    sub: "Across Nepal" },
-            { n: "15+",    l: "Years Experience", sub: "Since 2009" },
-            { n: "98%",    l: "Satisfaction",    sub: "Verified reviews" },
-          ].map((s) => (
+          {statsBandData.map((s) => (
             <div key={s.l} className="py-6 md:py-8 px-5 md:px-8 group hover:bg-muted/30 transition-colors duration-300">
               <div className="font-serif text-4xl text-foreground group-hover:text-brand-orange transition-colors duration-300">{s.n}</div>
               <div className="text-foreground/80 text-xs font-sans tracking-[0.15em] uppercase mt-1">{s.l}</div>
@@ -242,12 +235,6 @@ function StatsBand() {
 /* ═══════════════════════════════════════
    FEATURED DESTINATIONS
 ═══════════════════════════════════════ */
-const featuredDests = [
-  { title: "Everest Base Camp", sub: "5,364m · 14 Days",  img: everestImg,   tag: "Trekking" },
-  { title: "Kathmandu Valley",  sub: "Cultural Heritage",  img: kathmanduImg, tag: "Culture" },
-  { title: "Pokhara Lakeside",  sub: "Peaceful Getaway",   img: pokharaImg,   tag: "Leisure" },
-];
-
 function FeaturedDestinations() {
   useScrollReveal([]);
   return (
@@ -357,13 +344,6 @@ function ParallaxScene({
 /* ═══════════════════════════════════════
    WHY CHOOSE US
 ═══════════════════════════════════════ */
-const features = [
-  { n: "01", title: "Expert Mountain Guides",    desc: "IFMGA-certified guides with decades of Himalayan experience leading every expedition." },
-  { n: "02", title: "Bespoke Itineraries",       desc: "Every journey is personally designed around your pace, interests, and aspirations." },
-  { n: "03", title: "Handpicked Accommodations", desc: "From mountain tea houses to luxury lodges — curated for comfort and authenticity." },
-  { n: "04", title: "Full Logistical Support",   desc: "Permits, equipment, transfers, and 24/7 emergency support included in every package." },
-];
-
 function WhyChooseUs() {
   useScrollReveal([]);
   const secRef    = useRef<HTMLElement>(null);
@@ -423,8 +403,7 @@ function WhyChooseUs() {
               Nepal's Most Trusted<br /><em>Travel Architects</em>
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed mb-10 max-w-md">
-              We don't just plan trips — we craft transformative experiences that connect 
-              you deeply with Nepal's culture, wilderness, and people.
+              Our services are professionally managed to make every journey smooth, comfortable, and reliable. From customized travel planning and corporate travel management to hotel bookings and emergency support, we focus on providing quick assistance and dependable service whenever needed. With experienced travel staff and trusted travel partners, we aim to give our clients a stress-free and well-organized travel experience.
             </p>
             <div className="space-y-8">
               {features.map((f, i) => (
@@ -453,12 +432,6 @@ function WhyChooseUs() {
 /* ═══════════════════════════════════════
    PACKAGES PREVIEW
 ═══════════════════════════════════════ */
-const pkgs = [
-  { title: "Nepal Highlights", duration: "7 Days",  price: "$799",   tag: null,      img: kathmanduImg },
-  { title: "Everest Trek",     duration: "14 Days", price: "$1,899", tag: "Popular", img: everestImg   },
-  { title: "Grand Nepal",      duration: "21 Days", price: "$3,299", tag: null,      img: annapurnaImg },
-];
-
 function PackagesPreview() {
   useScrollReveal([]);
   return (
@@ -515,15 +488,6 @@ function PackagesPreview() {
 /* ═══════════════════════════════════════
    TESTIMONIALS
 ═══════════════════════════════════════ */
-const reviews = [
-  { name: "Sarah Mitchell", country: "United States", q: "The Everest trek was the most profound experience of my life. The guides were exceptional — professional, knowledgeable, and genuinely caring." },
-  { name: "James Thornton", country: "United Kingdom", q: "Flawless organisation from start to finish. The Grand Nepal package exceeded every expectation. Truly a world-class operation." },
-  { name: "Yuki Tanaka",    country: "Japan",          q: "The cultural immersion they provided was unparalleled. Our guide's knowledge of Kathmandu's hidden history was extraordinary." },
-  { name: "Maria Garcia",   country: "Spain",          q: "Seamless logistics, handpicked hotels, and a team that genuinely cares. I felt completely safe throughout the entire expedition." },
-  { name: "Tom Bauer",      country: "Germany",        q: "Worth every cent. The Annapurna sunrise was unlike anything I'd ever witnessed. Professional, punctual, and deeply passionate." },
-  { name: "Priya Sharma",   country: "India",          q: "They crafted a bespoke itinerary that was perfect for our family. Attention to detail was remarkable throughout the journey." },
-];
-
 function Testimonials() {
   const all = [...reviews, ...reviews];
   return (
@@ -633,7 +597,7 @@ export default function HomePage() {
       <ParallaxScene img={chitwanImg} height="45vh">
         <div className="text-center px-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/10 max-w-3xl mx-auto">
-            {[["Award Winning", "Best Trek Agency 2023"], ["Eco Certified", "Sustainable Tourism"], ["TAAN Member", "Licensed & Insured"]].map(([t, s]) => (
+            {parallaxStats.map(({ title: t, sub: s }) => (
               <div key={t} className="bg-black/30 backdrop-blur-sm px-8 py-7">
                 <div className="text-white font-serif text-lg mb-1">{t}</div>
                 <div className="text-white/45 text-[10px] font-sans tracking-[0.18em] uppercase">{s}</div>

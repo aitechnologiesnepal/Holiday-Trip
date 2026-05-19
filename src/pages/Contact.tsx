@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useAnimations";
-import heroBg from "@/assets/hero-bg.jpg";
+import { interests, contactInfo, formFields } from "@/data/contact";
+import heroBg from "@/assets/images_original/hero-bg.jpg";
 
 function HeroBanner() {
   const secRef = useRef<HTMLElement>(null);
@@ -30,14 +32,34 @@ function HeroBanner() {
   );
 }
 
-const interests = ["Trekking", "Cultural Tours", "Wildlife Safari", "Luxury Travel", "Photography Tour", "Custom Trip"];
-
 export default function ContactPage() {
   useScrollReveal([]);
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const prepopulatedPackage = queryParams.get("package") || "";
+
   const [form, setForm] = useState({
-    name: "", email: "", phone: "", destination: "", dates: "", travelers: "", interest: "", message: "",
+    name: "", 
+    email: "", 
+    phone: "", 
+    destination: prepopulatedPackage, 
+    dates: "", 
+    travelers: "", 
+    interest: "", 
+    message: prepopulatedPackage ? `I would like to enquire about the ${prepopulatedPackage}.` : "",
   });
   const [submitted, setSubmitted] = useState(false);
+
+  // Automatically update destination if query parameter updates dynamically
+  useEffect(() => {
+    if (prepopulatedPackage) {
+      setForm(prev => ({ 
+        ...prev, 
+        destination: prepopulatedPackage,
+        message: prev.message || `I would like to enquire about the ${prepopulatedPackage}.`
+      }));
+    }
+  }, [prepopulatedPackage]);
 
   const handle = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -67,12 +89,7 @@ export default function ContactPage() {
               </p>
 
               <div className="space-y-6">
-                {[
-                  { label: "Office", value: "Thamel, Kathmandu 44600, Nepal" },
-                  { label: "Phone", value: "+977-1-4000000" },
-                  { label: "Email", value: "info@holidaytripnepal.com" },
-                  { label: "Hours", value: "Mon–Sat 9am – 6pm NPT" },
-                ].map((c) => (
+                {contactInfo.map((c) => (
                   <div key={c.label} className="border-l border-brand-orange/40 pl-5">
                     <div className="text-[10px] font-sans tracking-[0.18em] uppercase text-muted-foreground mb-1">{c.label}</div>
                     <div className="text-foreground text-sm">{c.value}</div>
@@ -101,12 +118,7 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={submit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {[
-                      { name: "name",  label: "Full Name",   type: "text",  required: true },
-                      { name: "email", label: "Email",       type: "email", required: true },
-                      { name: "phone", label: "Phone",       type: "tel",   required: false },
-                      { name: "travelers", label: "Number of Travelers", type: "number", required: false },
-                    ].map((f) => (
+                    {formFields.map((f) => (
                       <div key={f.name}>
                         <label className="block text-[10px] font-sans tracking-[0.18em] uppercase text-muted-foreground mb-2">
                           {f.label}{f.required && <span className="text-brand-orange ml-1">*</span>}

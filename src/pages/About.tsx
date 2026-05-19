@@ -1,91 +1,11 @@
 import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useScrollReveal } from "@/hooks/useAnimations";
-import aboutBg from "@/assets/about-bg.jpg";
-import heroBg  from "@/assets/hero-bg.jpg";
-import annapurnaImg from "@/assets/annapurna.jpg";
-import everestImg from "@/assets/everest.jpg";
-
-const team = [
-  { name: "Rajendra Tamang",   role: "Founder & CEO",          exp: "25 years",   spec: "High Altitude Trekking" },
-  { name: "Sunita Gurung",     role: "Head of Operations",     exp: "18 years",   spec: "Logistics & Permits" },
-  { name: "Pemba Sherpa",      role: "Lead Mountain Guide",    exp: "22 years",   spec: "Everest & 8000m peaks" },
-  { name: "Anita Lama",        role: "Client Experience Lead", exp: "12 years",   spec: "Cultural & Wildlife Tours" },
-];
-
-const milestones = [
-  { year: "2009", event: "Company founded in Kathmandu with a vision for responsible tourism" },
-  { year: "2013", event: "Recognised as Nepal's Top Trekking Agency by Himalayan Tourism Board" },
-  { year: "2016", event: "Expanded to wildlife and cultural tour operations in all seven provinces" },
-  { year: "2020", event: "Launched sustainability programme — carbon-neutral expeditions by 2025" },
-  { year: "2023", event: "Surpassed 5,000 satisfied travelers from over 60 countries worldwide" },
-];
-
-const awards = [
-  { icon: "🏆", title: "Best Trekking Agency",        org: "Himalayan Tourism Board",         year: "2013, 2017, 2022" },
-  { icon: "⭐", title: "TripAdvisor Certificate of Excellence", org: "TripAdvisor",            year: "2015–2024" },
-  { icon: "🌿", title: "Sustainable Tourism Award",   org: "Nepal Tourism Board",             year: "2021" },
-  { icon: "🛡️", title: "IFMGA Certified Guides",      org: "International Federation of MGA", year: "Since 2010" },
-  { icon: "🌍", title: "Global Responsible Tourism",  org: "World Travel & Tourism Council",  year: "2022" },
-  { icon: "🥇", title: "#1 Rated Nepal Tour Operator", org: "Lonely Planet & National Geo",  year: "2023" },
-];
-
-const testimonials = [
-  {
-    quote: "Absolutely life-changing. Pemba guided us to Everest Base Camp with such expertise and warmth — we felt safe every single step. Holiday Trip Nepal is the gold standard.",
-    name: "James Whitfield",
-    country: "🇬🇧 United Kingdom",
-    tour: "Everest Base Camp Trek",
-    stars: 5,
-  },
-  {
-    quote: "From permits to porters to the most stunning lodges, everything was flawless. Sunita handled every detail perfectly. I've now booked my third trip with them!",
-    name: "Marie Lefebvre",
-    country: "🇫🇷 France",
-    tour: "Annapurna Circuit",
-    stars: 5,
-  },
-  {
-    quote: "We trusted them with our family of four including two kids. The entire team was beyond professional — caring, knowledgeable, and always one step ahead.",
-    name: "David & Sarah Chen",
-    country: "🇦🇺 Australia",
-    tour: "Chitwan & Pokhara Package",
-    stars: 5,
-  },
-];
-
-const whyUs = [
-  {
-    num: "01",
-    title: "Licensed & Government Registered",
-    desc: "Fully registered with Nepal Tourism Board (license #1024), TAAN, and NMA. Your investment is 100% protected.",
-  },
-  {
-    num: "02",
-    title: "IFMGA-Certified Mountain Guides",
-    desc: "All our high-altitude guides hold international certifications with first aid, altitude medicine, and rescue training.",
-  },
-  {
-    num: "03",
-    title: "15+ Years of Unbroken Service",
-    desc: "Since 2009, we've operated through earthquakes, pandemics, and seasons — our clients always made it home safely.",
-  },
-  {
-    num: "04",
-    title: "Transparent Pricing, Zero Hidden Fees",
-    desc: "Every permit, meal, porter, and accommodation is itemised upfront. No surprises, ever.",
-  },
-  {
-    num: "05",
-    title: "24/7 Emergency Support",
-    desc: "Our operations team is reachable around the clock during your trek. Helicopter evacuation coverage included.",
-  },
-  {
-    num: "06",
-    title: "Responsible & Eco-Friendly Tourism",
-    desc: "Carbon-offset trekking, fair-wage porters, and community reinvestment — travel that gives back to Nepal.",
-  },
-];
+import { team, milestones, awards, testimonials, whyUs, aboutStats, socialProof, trackRecord } from "@/data/about";
+import aboutBg from "@/assets/images_original/about-bg.jpg";
+import heroBg  from "@/assets/images_original/hero-bg.jpg";
+import annapurnaImg from "@/assets/images_original/hero-mountains.jpg";
+import everestImg from "@/assets/images_original/everest.jpg";
 
 function HeroBanner() {
   const secRef = useRef<HTMLElement>(null);
@@ -138,23 +58,14 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-muted-foreground text-sm leading-relaxed">
                 <p>
-                  Founded in 2009 by veteran trekking guide Rajendra Tamang, Holiday Trip Nepal was born 
-                  from a simple but powerful belief: that travel, when done right, can transform lives.
+                  Holiday Trip Nepal Pvt. Ltd. is a travel and tourism company established in 2021, dedicated to providing reliable and professional travel solutions for both domestic and international travelers. With years of industry experience and a passionate team of travel specialists, we focus on delivering high-quality services while building strong and lasting relationships with our clients. Our company believes that travel should be comfortable, enjoyable, and accessible for everyone.
                 </p>
                 <p>
-                  Over 15 years, we've grown from a small Kathmandu-based trekking agency into Nepal's 
-                  most awarded travel company — but our values remain unchanged. We believe in responsible 
-                  tourism, deep cultural respect, and creating journeys that go far beyond the itinerary.
-                </p>
-                <p>
-                  Every expedition we lead is guided by our three core principles: 
-                  <span className="text-foreground"> Safety First</span>, 
-                  <span className="text-foreground"> Authentic Experiences</span>, and 
-                  <span className="text-foreground"> Sustainable Travel</span>.
+                  Over the years, we have successfully managed travel experiences for individuals, tourists, and corporate clients through customized tour packages, air ticketing, visa assistance, helicopter tours, corporate travel services, and event management. Through our commitment to customer satisfaction, quality service, and professional support, Holiday Trip Nepal Pvt. Ltd. has built a reputation as a trusted and dependable name in the travel industry.
                 </p>
               </div>
               <div className="mt-10 grid grid-cols-3 gap-6">
-                {[["5,000+", "Travelers"], ["120+", "Destinations"], ["98%", "Satisfaction"]].map(([n, l]) => (
+                {aboutStats.map(({ n, l }) => (
                   <div key={l} className="border-l border-brand-orange/40 pl-4">
                     <div className="text-3xl font-serif text-foreground">{n}</div>
                     <div className="text-muted-foreground text-[10px] font-sans tracking-[0.18em] uppercase mt-1">{l}</div>
@@ -173,7 +84,7 @@ export default function AboutPage() {
             <p className="heading-label mb-3"><span className="gold-line"/>Why Choose Us</p>
             <h2 className="sr text-4xl md:text-5xl font-serif text-foreground">6 Reasons Travelers Trust Us</h2>
             <p className="text-muted-foreground text-sm mt-4 max-w-xl mx-auto">
-              Over 5,000 travelers have placed their Himalayan dreams in our hands. Here's why they keep coming back.
+              Over 100K+ travelers have trusted us with their journeys. Here's why they keep coming back.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -277,12 +188,7 @@ export default function AboutPage() {
 
           {/* Social proof strip */}
           <div className="mt-12 border border-border bg-background grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-border">
-            {[
-              { n: "4.9/5", l: "TripAdvisor Rating",   sub: "Based on 800+ reviews" },
-              { n: "60+",   l: "Countries Represented", sub: "Global traveler community" },
-              { n: "0",     l: "Safety Incidents",      sub: "In 15 years of operation" },
-              { n: "98%",   l: "Would Recommend Us",    sub: "Verified post-tour surveys" },
-            ].map((s) => (
+            {socialProof.map((s) => (
               <div key={s.l} className="py-7 px-6 text-center">
                 <div className="font-serif text-3xl text-brand-gold">{s.n}</div>
                 <div className="text-foreground text-[11px] font-sans tracking-[0.15em] uppercase mt-1">{s.l}</div>
@@ -298,7 +204,7 @@ export default function AboutPage() {
         <div className="container-wide">
           <div className="text-center mb-16">
             <p className="heading-label mb-3"><span className="gold-line"/>Our Journey</p>
-            <h2 className="sr text-4xl md:text-5xl font-serif text-foreground">15 Years of Excellence</h2>
+            <h2 className="sr text-4xl md:text-5xl font-serif text-foreground">Excellence Since 2021</h2>
           </div>
           <div className="relative">
             <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border hidden md:block" />
@@ -328,12 +234,7 @@ export default function AboutPage() {
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
           <p className="heading-label mb-4"><span className="gold-line"/>Our Track Record</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16 mt-2">
-            {[
-              ["15+", "Years Operating"],
-              ["5,000+", "Treks Completed"],
-              ["120+", "Routes Covered"],
-              ["0", "Safety Incidents"],
-            ].map(([n, l]) => (
+            {trackRecord.map(({ n, l }) => (
               <div key={l} className="text-center">
                 <div className="font-serif text-white text-4xl md:text-5xl" style={{ color: "hsl(var(--brand-gold))" }}>{n}</div>
                 <div className="text-white/50 text-[10px] font-sans tracking-[0.18em] uppercase mt-2">{l}</div>
@@ -371,8 +272,8 @@ export default function AboutPage() {
       {/* ── CTA ───────────────────────────────── */}
       <section className="py-20 bg-[hsl(var(--brand-orange))]">
         <div className="container-wide px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-serif text-white mb-5">Ready to explore Nepal with us?</h2>
-          <p className="text-white/70 text-sm max-w-md mx-auto mb-8">Join 5,000+ travelers who've trusted us with their Himalayan dreams.</p>
+          <h2 className="text-4xl md:text-5xl font-serif text-white mb-5">Ready to travel with us?</h2>
+          <p className="text-white/70 text-sm max-w-md mx-auto mb-8">Join 100K+ travelers who've trusted Holiday Trip Nepal Pvt. Ltd. for their journeys.</p>
           <Link to="/contact" className="inline-flex items-center gap-3 bg-white text-brand-orange px-8 py-4 text-[11px] font-sans font-medium tracking-[0.18em] uppercase hover:bg-white/90 transition-colors">
             Get in Touch
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
